@@ -2,8 +2,6 @@
 
 Android-приложение на Kotlin + Jetpack Compose для просмотра новостей Guardian.
 
-## Что уже сделано
-
 - Лента новостей через `LazyColumn`.
 - Экран деталей статьи через Navigation Compose.
 - Загрузка новостей через Retrofit и `suspend fun`.
@@ -14,26 +12,3 @@ Android-приложение на Kotlin + Jetpack Compose для просмот
 - Room-кэш последних успешно загруженных новостей.
 - Открытие оригинала статьи через `ACTION_VIEW`.
 - Поделиться ссылкой через `ACTION_SEND`.
-
-## Guardian API key
-
-Ключ не хранится в коде. Его нужно добавить в `local.properties`:
-
-```properties
-guardianApiKey=YOUR_KEY_HERE
-```
-
-Если ключ неправильный или сеть недоступна, приложение попробует показать новости из Room-кэша.
-
-## Темы курса, которые используются
-
-- Jetpack Compose: `Composable`, `Scaffold`, `TopAppBar`, `LazyColumn`, state и recomposition.
-- Navigation Compose: routes `news` и `details/{articleId}`.
-- Threads & Networking: Retrofit, REST API, `suspend fun`, загрузка данных не на UI thread.
-- Storages & Permissions: Room как ORM-обертка над SQLite, `Entity`, `Dao`, `Database`.
-- Activities & Intents: implicit intents `ACTION_VIEW` и `ACTION_SEND`.
-- Permissions: используется только `INTERNET`, runtime permission для него не нужен.
-
-## Ограничения проекта
-
-В проекте нет авторизации, избранного, уведомлений, фоновой синхронизации, геолокации и сложной пагинации. Это сделано специально, чтобы приложение оставалось учебным и понятным.
