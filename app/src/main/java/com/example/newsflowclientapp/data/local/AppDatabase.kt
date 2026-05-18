@@ -14,6 +14,7 @@ abstract class AppDatabase : RoomDatabase() {
         private var INSTANCE: AppDatabase? = null
 
         fun getDatabase(context: Context): AppDatabase {
+            // этот singleton часто используют с Room чтобы база не создавалась каждый раз заново
             return INSTANCE ?: synchronized(this) {
                 val database = Room.databaseBuilder(
                     context.applicationContext,

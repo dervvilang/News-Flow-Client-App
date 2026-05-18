@@ -18,8 +18,10 @@ class NewsRepository(
         query: String
     ): NewsLoadResult {
         return try {
+            // сначала интернет
             val articles = loadFromApi(category, query)
 
+            // храним только последнюю успешную ленту, без разбивки по категориям
             if (articles.isNotEmpty()) {
                 articleDao.clearArticles()
                 articleDao.insertArticles(articles.map { it.toEntity() })
@@ -27,6 +29,7 @@ class NewsRepository(
 
             NewsLoadResult(articles = articles)
         } catch (exception: Exception) {
+            // если сеть/API упали, достать то, что сохранилось в Room
             val cachedArticles = articleDao.getAllArticles().map { it.toArticle() }
 
             if (cachedArticles.isNotEmpty()) {
@@ -48,13 +51,18 @@ class NewsRepository(
     private suspend fun loadFromApi(
         category: NewsCategory,
         query: String
-    ) = apiService.getNews(
-        query = query.trim().ifBlank { null },
-        section = category.apiName,
-        pageSize = 20,
-        apiKey = apiKey
-    ).response.results.map { articleDto ->
-        articleDto.toArticle()
+    ): List<com.example.newsflowclientapp.domain.Article> {
+        val response = apiService.getNews(
+            // пустой q не отправлять, иначе API ищет странный пустой запрос
+            query = query.trim().ifBlank { null },
+            section = category.apiName,
+            pageSize = 50,
+            apiKey = apiKey
+        )
+
+        return response.response.results.map { articleDto ->
+            articleDto.toArticle()
+        }
     }
 
     private fun getErrorMessage(exception: Exception): String {
